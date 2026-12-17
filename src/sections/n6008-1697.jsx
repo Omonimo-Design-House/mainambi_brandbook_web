@@ -5,7 +5,7 @@ export default function WordmarkVivoEnMovimiento() {
   return (
     <Page node="6008:1697" name="11e · Wordmark vivo · En movimiento" title="Logotipo" subtitle="Wordmark vivo · En movimiento">
       <div className="-translate-x-1/2 -translate-y-1/2 absolute h-[918px] left-[calc(50%+91px)] top-[calc(50%+81px)] w-[1738px]" data-name="mainambi_wordmark_vivo">
-        <iframe className="absolute inset-0 size-full border-0 pointer-events-none" src="media/mainambi_wordmark_vivo.html" title="Mainambí wordmark vivo" loading="lazy" />
+        <video className="absolute inset-0 size-full object-cover" src="media/mainambi_wordmark_vivo.mp4" autoPlay muted loop playsInline preload="metadata" aria-label="Mainambí wordmark vivo" />
       </div>
     </Page>
   );
