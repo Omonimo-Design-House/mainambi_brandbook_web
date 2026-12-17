@@ -19,19 +19,22 @@ body { margin: 0; overflow-x: hidden; }
 
 /* ---------- Bottom floating menu ---------- */
 .dock, .sheet { font-family: 'Google Sans Flex', sans-serif; font-variation-settings: "GRAD" 0, "ROND" 0, "wdth" 100; -webkit-font-smoothing: antialiased; }
-.dock {
+.dock, .dock-glass {
   position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 60;
   transform: translateX(-50%); transition: transform .35s cubic-bezier(.2,.7,.2,1), opacity .35s;
-  max-width: calc(100vw - 24px);
+  max-width: calc(100vw - 24px); border-radius: 999px;
 }
-.dock.dock-away { transform: translate(-50%, calc(100% + 32px)); opacity: 0; }
-.dock-bar {
-  display: flex; align-items: center; gap: 2px; padding: 5px;
-  background: rgba(19, 0, 0, .78); color: #f6efdd;
-  -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3);
-  border: 1px solid rgba(246, 239, 221, .14); border-radius: 999px;
-  box-shadow: 0 10px 30px rgba(19, 0, 0, .22);
+/* Glass pane (Figma GLASS) sits behind; the labels sit on top in DIFFERENCE, like the MENÚ button,
+   so they flip colour with whatever is underneath. */
+.dock-glass {
+  z-index: 59; pointer-events: none;
+  background: linear-gradient(135deg, rgba(255,255,255,.38), rgba(255,255,255,.14));
+  -webkit-backdrop-filter: blur(24px) saturate(1.5); backdrop-filter: blur(24px) saturate(1.5);
+  box-shadow: 0 4px 4px rgba(0,0,0,.25), inset 1.5px 1.5px 1px rgba(255,255,255,.75), inset -1px -1px 1px rgba(0,0,0,.08);
 }
+.dock { mix-blend-mode: difference; color: #fff; }
+.dock.dock-away, .dock-glass.dock-away { transform: translate(-50%, calc(100% + 32px)); opacity: 0; }
+.dock-bar { display: flex; align-items: center; gap: 2px; padding: 5px; }
 .dock-list { display: flex; gap: 2px; margin: 0; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: none; }
 .dock-list::-webkit-scrollbar { display: none; }
 .dock a, .dock button { color: inherit; text-decoration: none; font: inherit; border: 0; background: none; cursor: pointer; }
@@ -44,19 +47,19 @@ body { margin: 0; overflow-x: hidden; }
 .dock-list a[aria-current] { background: #f6efdd; color: #130000; }
 .dock-step, .dock-current { display: none; }
 .dock svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.dock-num { font-variant-numeric: tabular-nums; opacity: .55; font-weight: 400; }
+.dock-num { font-variant-numeric: tabular-nums; opacity: .6; font-weight: 400; }
 
 /* Phones: previous / current / next */
 @media (max-width: 899px) {
-  .dock { width: min(420px, calc(100vw - 24px)); }
+  .dock, .dock-glass { width: min(420px, calc(100vw - 24px)); }
   .dock-list { display: none; }
   .dock-bar { padding: 4px; }
   .dock-step { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; flex: none; }
   .dock-step:disabled { opacity: .25; cursor: default; }
-  .dock-step:not(:disabled):active { background: rgba(246, 239, 221, .12); }
+  .dock-step:not(:disabled):active { background: rgba(255, 255, 255, .14); }
   .dock-current {
     display: flex; align-items: center; justify-content: center; gap: 8px; flex: 1; min-width: 0; height: 44px;
-    border-radius: 999px; background: rgba(246, 239, 221, .1) !important; font-size: 15px; font-weight: 500;
+    border-radius: 999px; background: none !important; font-size: 15px; font-weight: 500;
   }
   .dock-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .dock-current svg { width: 16px; height: 16px; opacity: .6; flex: none; }
@@ -82,4 +85,5 @@ body { margin: 0; overflow-x: hidden; }
 }
 .sheet-list a .dock-num { font-size: 13px; }
 .sheet-list a[aria-current] { color: #e43817; }
-@media (prefers-reduced-motion: reduce) { .dock, .sheet-panel, .sheet-backdrop { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .dock, .dock-glass, .sheet-panel, .sheet-backdrop { transition: none; } }
+.shot-video { position: absolute; object-fit: cover; box-sizing: border-box; display: block; }

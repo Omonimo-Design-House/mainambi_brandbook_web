@@ -35,7 +35,13 @@ async function publishShot(s) {
     const dest = path.join(ASSETS, `shot-${s.file}-${w}.webp`);
     if (!existsSync(dest)) await sharp(src, { limitInputPixels: false }).resize({ width: w }).webp({ quality: w > 2000 ? 80 : 84 }).toFile(dest);
   }
-  return `<img class="shot" src="assets/shot-${s.file}-1920.webp" srcset="assets/shot-${s.file}-1920.webp 1920w, assets/shot-${s.file}-3840.webp 3840w" sizes="100vw" width="${config.designWidth}" height="${s.h}" alt="" loading="lazy" decoding="async">`;
+  return `<img class="shot" src="assets/shot-${s.file}-1920.webp" srcset="assets/shot-${s.file}-1920.webp 1920w, assets/shot-${s.file}-3840.webp 3840w" sizes="100vw" width="${config.designWidth}" height="${s.h}" alt="" loading="lazy" decoding="async">` + shotVideos(s);
+}
+
+// Figma video fills sitting on a shot: a looping muted <video> laid over the still, only if the file is in src/media.
+function shotVideos(s) {
+  return (config.shotVideos?.[s.node] || []).filter(v => existsSync(path.join(ROOT, 'src/media', v.file))).map(v =>
+    `<video class="shot-video" src="media/${v.file}"${v.poster ? ` poster="media/${v.poster}"` : ''} autoplay muted loop playsinline preload="metadata" style="left:${v.x}px;top:${v.y}px;width:${v.w}px;height:${v.h}px;border-radius:${v.r || 0}px;${v.border ? `border:${v.border};` : ''}"></video>`).join('');
 }
 
 const fontClass = fam => `ff-${fam.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
@@ -160,7 +166,8 @@ const floating = config.floating.map((f, i) =>
   `<div class="floating floating-${i}" data-node-id="${f.nodeId}">${fixFonts(f.html, 'site.config floating')}</div>`).join('\n');
 // Bottom floating menu (desktop: pill with every chapter; phone: prev / current / next + sheet with the list).
 const menuItems = config.menu.map(([label, node], i) => ({ label, id: 'n' + node.replace(':', '-'), n: String(i + 1).padStart(2, '0') }));
-const menu = `<nav class="dock" aria-label="Capítulos">
+const menu = `<div class="dock-glass" aria-hidden="true"></div>
+<nav class="dock" aria-label="Capítulos">
   <div class="dock-bar">
     <ul class="dock-list">${menuItems.map(m => `<li><a href="#${m.id}" data-target="${m.id}">${m.label}</a></li>`).join('')}</ul>
     <button class="dock-step dock-prev" type="button" aria-label="Capítulo anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>

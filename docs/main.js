@@ -53,6 +53,9 @@ for (const [id, href] of Object.entries(links)) {
 {
   const dock = document.querySelector('.dock');
   const sheet = document.querySelector('.sheet');
+  const glass = document.querySelector('.dock-glass');
+  const away = on => [dock, glass].forEach(el => el.classList.toggle('dock-away', on));
+  new ResizeObserver(() => { glass.style.width = dock.offsetWidth + 'px'; glass.style.height = dock.offsetHeight + 'px'; }).observe(dock);
   const items = window.SITE.menu;
   const secs = items.map(m => document.getElementById(m.id));
   const scale = () => document.documentElement.clientWidth / designWidth;
@@ -82,10 +85,10 @@ for (const [id, href] of Object.entries(links)) {
     secs.forEach((el, k) => { if (el && topOf(el) <= probe) i = k; });
     setCurrent(i);
     if (sheet.hidden) {
-      if (y > lastY + 4 && y > 200) dock.classList.add('dock-away');
-      else if (y < lastY - 4) dock.classList.remove('dock-away');
+      if (y > lastY + 4 && y > 200) away(true);
+      else if (y < lastY - 4) away(false);
       clearTimeout(idle);
-      idle = setTimeout(() => dock.classList.remove('dock-away'), 900);
+      idle = setTimeout(() => away(false), 900);
     }
     lastY = y;
   };
