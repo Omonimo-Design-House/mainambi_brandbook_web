@@ -1,7 +1,7 @@
 # Mainambí® — Brand guidelines
 
 Versión web de la página **01 · Plantilla** (versión 1) de Brandbook — Mainambí, diseñada en Figma por Omónimo Design House.
-Publicada en https://omonimo-design-house.github.io/mainambi-brandbook-web/ (GitHub Pages sirve la carpeta `docs/`).
+Publicada en https://omonimo-design-house.github.io/mainambi_brandbook_web/ (GitHub Pages sirve la carpeta `docs/`).
 
 ## Actualizar
 

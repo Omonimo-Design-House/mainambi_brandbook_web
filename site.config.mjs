@@ -45,7 +45,7 @@ export default {
   // Nodes with Figma's GLASS effect (CSS approximation is applied to them).
   // Video fills on frames published as shots (file goes in src/media).
   shotVideos: {
-    '4027:320': [{ file: 'fondos.mp4', x: 572, y: 231, w: 1136, h: 639, r: 29, border: '1px solid #130000' }],
+    '4027:320': [{ file: 'fondos.mp4', poster: 'fondos.jpg', x: 572, y: 231, w: 1136, h: 639, r: 29, border: '1px solid #130000' }],
   },
   glassNodes: ['41:453', '41:457', '13:287', '41:469', '41:477'],
 
